@@ -36,7 +36,7 @@ from src.domain.survival.metrics import compute_ecrl, compute_arr_at_risk, presc
 
 def run_benchmarks(n_records: int = 50000, domain_iterations: int = 10, batch_size: int = 100) -> dict:
     print("\n" + "=" * 80)
-    print(f" [BENCHMARK] INETUM SURVIVAL ENGINE RUNNER: Benchmarking {n_records:,} Enterprise Contracts")
+    print(f" [BENCHMARK] Enterprise MSP Practice SURVIVAL ENGINE RUNNER: Benchmarking {n_records:,} Enterprise Contracts")
     print("=" * 80)
 
     tracemalloc.start()

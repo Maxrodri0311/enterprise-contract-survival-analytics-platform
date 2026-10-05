@@ -1,4 +1,4 @@
-"""Data generator package for Inetum Contract Survival & Lifecycle Analytics Engine."""
+"""Data generator package for Enterprise IT Contract Survival & Lifecycle Analytics Engine."""
 
 from src.data.data_generator import generate_contract_dataset
 

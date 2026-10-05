@@ -4,7 +4,7 @@ tests/unit/test_phase1_domain.py - Pruebas Unitarias de Dominio Puro, DIP y Gene
 Verifica:
 1. Inmutabilidad estricta de los contratos Pydantic v2 (frozen=True).
 2. Conformidad estructural de los protocolos DIP (runtime_checkable).
-3. Integridad estadística y determinismo del generador estocástico de Inetum.
+3. Integridad estadística y determinismo del generador estocástico de Enterprise MSP Practice.
 """
 
 import os

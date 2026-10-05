@@ -1,4 +1,4 @@
-"""Domain package for Inetum Contract Survival & Lifecycle Analytics Engine."""
+"""Domain package for Enterprise IT Contract Survival & Lifecycle Analytics Engine."""
 
 from src.domain.contracts import (
     ContractTier,

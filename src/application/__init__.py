@@ -1,4 +1,4 @@
-"""Application package for Inetum Contract Survival & Lifecycle Analytics Engine."""
+"""Application package for Enterprise IT Contract Survival & Lifecycle Analytics Engine."""
 
 from src.application.pipeline import ContractSurvivalPipeline
 

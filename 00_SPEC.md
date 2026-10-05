@@ -1,6 +1,6 @@
-# 📐 SPEC & Technical Blueprint: Inetum Contract Survival & Lifecycle Analytics Engine
+# 📐 SPEC & Technical Blueprint: Enterprise IT Contract Survival & Lifecycle Analytics Engine
 
-**Empresa Objetivo:** Inetum | **Rol Objetivo:** Data Analyst / Analytics Engineer  
+**Empresa Objetivo:** Enterprise MSP Practice | **Rol Objetivo:** Data Analyst / Analytics Engineer  
 **Perspectiva de Innovación:** Causal & Survival Lifecycle Analytics (`CAUSAL_SURVIVAL`)  
 **Algoritmos Core:** Estimador No-Paramétrico Kaplan-Meier con Bandas Log-Log + Modelo Semiparamétrico de Riesgos Proporcionales de Cox con Empates Efron  
 **Paradigma de Entrega:** Explainable AI & Inferencia con Dual Marts para Tableau / Power BI + Snowflake Data Cloud DDL  
@@ -10,8 +10,8 @@
 
 ## 🏛️ 1. Contexto de Negocio y The Business Bottleneck
 
-### 1.1 El Problema de Negocio en Consultoría IT B2B (Inetum)
-Inetum gestiona una cartera multimillonaria de servicios gestionados, desarrollo cloud, ciberseguridad e infraestructura crítica corporativa (**$2.73B USD ARR monitoreado** en ~50.000 contratos activos). En la industria de consultoría IT enterprise, la pérdida de un contrato no ocurre como un evento repentino; es la culminación de un proceso de degradación operacional que dura entre 6 y 18 meses, alimentado por:
+### 1.1 El Problema de Negocio en Consultoría IT B2B (Enterprise MSP Practice)
+Enterprise MSP Practice gestiona una cartera multimillonaria de servicios gestionados, desarrollo cloud, ciberseguridad e infraestructura crítica corporativa (**$2.73B USD ARR monitoreado** en ~50.000 contratos activos). En la industria de consultoría IT enterprise, la pérdida de un contrato no ocurre como un evento repentino; es la culminación de un proceso de degradación operacional que dura entre 6 y 18 meses, alimentado por:
 - Incumplimiento sistemático de acuerdos de nivel de servicio (**SLA Breach Rate**).
 - Alta rotación de ingenieros y pérdida de conocimiento clave (**Engineer Turnover Ratio**).
 - Desviaciones presupuestarias no controladas (**Budget Burn Variance**).
@@ -22,7 +22,7 @@ Inetum gestiona una cartera multimillonaria de servicios gestionados, desarrollo
 El análisis convencional de retención clasifica a los clientes en ventanas estáticas binarias (e.g. ¿rescindió en los últimos 90 días? Sí/No). Esta metodología adolece de tres fallas metodológicas fatales en contratos B2B:
 1. **Censura a la Derecha (Right Censoring):** En un momento de corte dado, el 49% de los contratos siguen activos. Un clasificador supervisado estándar asume que un contrato activo es un "no-churn", sesgando a la baja la propensión de rescisión de contratos nuevos que aún no han tenido tiempo suficiente de fallar.
 2. **Ignorancia del Tiempo en Riesgo (Exposure-to-Risk):** Un contrato que rescindió tras 4 años de servicio saludable es tratado de forma idéntica a un contrato cancelado a los 45 días por fracaso de onboarding.
-3. **Falta de Horizonte Temporal Dinámico:** Los tomadores de decisiones de Inetum necesitan saber *cuándo* ocurrirá la rescisión y cuántos días de vida residual esperada le quedan al contrato para activar planes de mitigación antes de la ventana de renovación.
+3. **Falta de Horizonte Temporal Dinámico:** Los tomadores de decisiones de Enterprise MSP Practice necesitan saber *cuándo* ocurrirá la rescisión y cuántos días de vida residual esperada le quedan al contrato para activar planes de mitigación antes de la ventana de renovación.
 
 ---
 
@@ -40,7 +40,7 @@ Bajo el supuesto estándar de **censura independiente no informativa**, la distr
 ---
 
 ### 2.2 Estimador No-Paramétrico de Kaplan-Meier
-La función de supervivencia $S(t) = P(T > t)$ representa la probabilidad de que un contrato de Inetum permanezca activo más allá del día $t$. Al no asumir ninguna forma paramétrica previa, el estimador límite del producto de Kaplan-Meier se define como:
+La función de supervivencia $S(t) = P(T > t)$ representa la probabilidad de que un contrato de Enterprise MSP Practice permanezca activo más allá del día $t$. Al no asumir ninguna forma paramétrica previa, el estimador límite del producto de Kaplan-Meier se define como:
 
 $$\widehat{S}(t) = \prod_{t_i \le t} \left( 1 - \frac{d_i}{n_i} \right)$$
 
@@ -97,7 +97,7 @@ Donde $\bar{x}_k(t_i, \beta)$ es la media ponderada por riesgo de la covariable 
 ### 2.4 Métricas Financieras y Prescriptivas de Negocio
 
 #### Expected Contract Residual Life (ECRL / RMST)
-Para contratos que ya han alcanzado una antigüedad de $s$ días, calculamos la esperanza de vida residual dentro de una ventana operativa de horizonte $H$ (típicamente 180 días, correspondiente al ciclo semestral de presupuestación de Inetum):
+Para contratos que ya han alcanzado una antigüedad de $s$ días, calculamos la esperanza de vida residual dentro de una ventana operativa de horizonte $H$ (típicamente 180 días, correspondiente al ciclo semestral de presupuestación de Enterprise MSP Practice):
 
 $$\text{ECRL}(s, s + H) = \mathbb{E}[\min(T - s, H) \mid T > s] = \frac{\int_s^{s+H} S(u) \, du}{S(s)}$$
 
@@ -116,9 +116,9 @@ $$\text{Gross ARR at Risk} = \text{ARR}_i \times \left( 1 - \frac{S(s + H)}{S(s)
 
 ## 💼 3. Lógica de Negocio y Matriz de Acciones Prescriptivas
 
-Para que el modelo sirva a la operación diaria de los Directores de Servicio y Cuentas de Inetum, cada contrato se asigna a una **Banda de Riesgo** y desencadena un **Runbook Operativo** específico:
+Para que el modelo sirva a la operación diaria de los Directores de Servicio y Cuentas de Enterprise MSP Practice, cada contrato se asigna a una **Banda de Riesgo** y desencadena un **Runbook Operativo** específico:
 
-| Código Runbook | Condición Primaria de Activación | Severidad | Stakeholder Inetum Asignado | Acción Operativa Prescriptiva |
+| Código Runbook | Condición Primaria de Activación | Severidad | Stakeholder Enterprise MSP Practice Asignado | Acción Operativa Prescriptiva |
 | :--- | :--- | :--- | :--- | :--- |
 | `ACT-01-MONITOR` | $\text{Hazard Score} < 0.80\times$ | INFO | Service Delivery Manager | Monitorización mensual estándar de SLAs y métricas operativas. |
 | `ACT-02-SLA-REMED` | $\text{SLA Breach Rate} > 12.0\%$ | CRITICAL / HIGH | Service Delivery Lead & CTO Cliente | Auditoría técnica de hitos, revisión de bloqueos y pacto de congelamiento de penalizaciones. |
@@ -156,7 +156,7 @@ Para que el modelo sirva a la operación diaria de los Directores de Servicio y 
 
 ### ❓ Pregunta 1: *"¿Por qué aplicar análisis de supervivencia con Kaplan-Meier y Cox PH en lugar de un clasificador supervisado estándar como XGBoost o Random Forest para predecir churn en contratos?"*
 > **💡 Respuesta Definitiva:**  
-> *"Un clasificador supervisado estándar asume datos transversalmente cerrados. En un contrato corporativo B2B de Inetum, el 49% de los contratos están activos en cualquier momento de auditoría (censura administrativa a la derecha). Si etiquetas a los contratos activos como clase 0 ('no churn'), incurres en un sesgo sistemático de supervivencia, castigando a contratos viejos y subestimando el riesgo de contratos jóvenes que aún no han tenido tiempo de fallar. Además, un modelo binario te dice 'si' rescindirá en una ventana arbitraria, pero no te dice 'cuándo'. El análisis de supervivencia modela la dinámica temporal completa, respeta la censura y permite calcular la vida residual restringida (ECRL) en días reales de facturación."*
+> *"Un clasificador supervisado estándar asume datos transversalmente cerrados. En un contrato corporativo B2B de Enterprise MSP Practice, el 49% de los contratos están activos en cualquier momento de auditoría (censura administrativa a la derecha). Si etiquetas a los contratos activos como clase 0 ('no churn'), incurres en un sesgo sistemático de supervivencia, castigando a contratos viejos y subestimando el riesgo de contratos jóvenes que aún no han tenido tiempo de fallar. Además, un modelo binario te dice 'si' rescindirá en una ventana arbitraria, pero no te dice 'cuándo'. El análisis de supervivencia modela la dinámica temporal completa, respeta la censura y permite calcular la vida residual restringida (ECRL) en días reales de facturación."*
 
 ### ❓ Pregunta 2: *"En el modelo de Cox, ¿por qué utilizaste la aproximación de empates de Efron en lugar de la aproximación estándar de Breslow?"*
 > **💡 Respuesta Definitiva:**  
@@ -164,12 +164,12 @@ Para que el modelo sirva a la operación diaria de los Directores de Servicio y 
 
 ### ❓ Pregunta 3: *"¿Por qué los intervalos de confianza asintóticos lineales de Greenwood son inaceptables en producción y cómo lo resolviste matemáticamente?"*
 > **💡 Respuesta Definitiva:**  
-> *"La fórmula clásica de Greenwood calcula $\widehat{\text{Var}}(\widehat{S}(t))$, y una aproximación simétrica de Wald $\widehat{S}(t) \pm 1.96 \cdot \text{SE}$ frecuentemente produce límites inferiores $< 0$ o superiores $> 1$, especialmente en las colas temporales donde la muestra en riesgo es pequeña. Presentar una probabilidad de supervivencia del $-3\%$ a un Comité de Dirección de Inetum destruye la credibilidad del modelo. Para blindar esto, transformé la variable a la escala log-log: $W(t) = \log(-\log \widehat{S}(t))$. Al mapear la función al dominio de los reales $(-\infty, \infty)$ y proyectar el error estándar asintótico mediante el método delta, la transformación inversa garantiza estrictamente que $CI_{lower}$ y $CI_{upper}$ queden confinados en $[0, 1]$, preservando los axiomas formales de probabilidad."*
+> *"La fórmula clásica de Greenwood calcula $\widehat{\text{Var}}(\widehat{S}(t))$, y una aproximación simétrica de Wald $\widehat{S}(t) \pm 1.96 \cdot \text{SE}$ frecuentemente produce límites inferiores $< 0$ o superiores $> 1$, especialmente en las colas temporales donde la muestra en riesgo es pequeña. Presentar una probabilidad de supervivencia del $-3\%$ a un Comité de Dirección de Enterprise MSP Practice destruye la credibilidad del modelo. Para blindar esto, transformé la variable a la escala log-log: $W(t) = \log(-\log \widehat{S}(t))$. Al mapear la función al dominio de los reales $(-\infty, \infty)$ y proyectar el error estándar asintótico mediante el método delta, la transformación inversa garantiza estrictamente que $CI_{lower}$ y $CI_{upper}$ queden confinados en $[0, 1]$, preservando los axiomas formales de probabilidad."*
 
 ### ❓ Pregunta 4: *"¿Cómo garantizas que tu pipeline procese 50.000 contratos corporativos y entregue resultados para Tableau en segundos sin saturar la RAM?"*
 > **💡 Respuesta Definitiva:**  
 > *"Implementé tres optimizaciones arquitectónicas basadas en vectorización pura: primero, en Kaplan-Meier eliminé el bucle iterativo $O(N \cdot T)$ sustituyéndolo por ordenamiento $O(N \log N)$ con `np.searchsorted` y `np.bincount`, reduciendo el ajuste de 16 segundos a 21 milisegundos. Segundo, en Cox PH evité la trasposición columnar de lifelines (que genera matrices gigantes en memoria) deduciendo analíticamente la supervivencia en horizonte mediante la ley de potencia $S(t \mid X) = [S_0(t)]^{\exp(\beta^T (X - \bar{X}))}$, que se evalúa vectorizada en $<1$ ms. Tercero, utilicé DuckDB como motor OLAP columnar en streaming emulando Snowflake, conteniendo el consumo de memoria pico en tan solo 110 MB de RAM."*
 
-### ❓ Pregunta 5: *"¿Cómo transformas un Hazard Ratio estadístico abstracto en una decisión financiera y operativa para un Director de Servicio de Inetum?"*
+### ❓ Pregunta 5: *"¿Cómo transformas un Hazard Ratio estadístico abstracto en una decisión financiera y operativa para un Director de Servicio de Enterprise MSP Practice?"*
 > **💡 Respuesta Definitiva:**  
 > *"Un Hazard Ratio de $1.8x$ no le dice nada útil a un Director de Cuentas. Por eso construí dos capas de abstracción: la capa financiera calcula el Gross ARR at Risk ponderado por la probabilidad condicional de rescisión en los próximos 180 días ($P(T \le s + 180 \mid T > s)$) junto con el ECRL en días de vida esperada. La capa prescriptiva analiza el vector de covariables del contrato para identificar el driver dominante de fricción (ej. SLA Breach $> 12\%$ o Rotación $> 22\%$) y le asigna automáticamente un Runbook Operativo estandarizado (como ACT-02 con congelamiento de penalizaciones o ACT-04 con apertura de War Room técnica), con un responsable corporativo explícito."*

@@ -3,7 +3,7 @@ src/domain/contracts.py - Modelos de Dominio Inmutables (Pydantic v2 Frozen)
 
 Define los DTOs y entidades de negocio fuertemente tipadas y protegidas contra
 mutaciones en tiempo de ejecución. Representa contratos, puntos de supervivencia
-y alertas prescriptivas del ecosistema Inetum.
+y alertas prescriptivas del ecosistema Enterprise MSP Practice.
 """
 
 from enum import Enum
@@ -20,7 +20,7 @@ class ContractTier(str, Enum):
 
 
 class ServiceLine(str, Enum):
-    """Líneas de servicio tecnológicas principales en Inetum."""
+    """Líneas de servicio tecnológicas principales en Enterprise MSP Practice."""
     MANAGED_SERVICES = "MANAGED_SERVICES"
     CLOUD_INFRASTRUCTURE = "CLOUD_INFRASTRUCTURE"
     CYBERSECURITY = "CYBERSECURITY"

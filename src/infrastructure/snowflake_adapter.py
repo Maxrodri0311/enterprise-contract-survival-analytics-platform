@@ -2,7 +2,7 @@
 src/infrastructure/snowflake_adapter.py - Adaptador Enterprise para Snowflake Data Warehouse
 
 Modela los contratos DDL de producción en Snowflake, incluyendo clustering keys,
-ingesta de telemetría semi-estructurada (VARIANT), y particionado para Inetum.
+ingesta de telemetría semi-estructurada (VARIANT), y particionado para Enterprise MSP Practice.
 Soporta modo emulado offline para testing local reproducible sin costo cloud.
 """
 
@@ -12,14 +12,14 @@ from typing import Optional, Dict, Any
 
 def generate_snowflake_ddl() -> str:
     """
-    Genera el script formal de despliegue DDL para Snowflake en Inetum.
+    Genera el script formal de despliegue DDL para Snowflake en Enterprise MSP Practice.
     Implementa:
         1. Micro-partitions optimizadas mediante CLUSTER BY (service_line, contract_tier).
         2. Columna VARIANT para ingestión flexible de payloads JSON de telemetría operativa.
         3. Staging external format y Data Marts para consumo directo en Tableau.
     """
     return """-- =============================================================================
--- INETUM ENTERPRISE ANALYTICS PLATFORM - SNOWFLAKE CLOUD DEPLOYMENT SCRIPT
+-- Enterprise MSP Practice ENTERPRISE ANALYTICS PLATFORM - SNOWFLAKE CLOUD DEPLOYMENT SCRIPT
 -- Database: INETUM_ANALYTICS_PROD | Schema: CONTRACT_SURVIVAL_MARTS
 -- =============================================================================
 

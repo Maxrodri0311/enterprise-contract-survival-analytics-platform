@@ -1,5 +1,5 @@
 """
-src/data/data_generator.py - Generador de Física Estocástica de Contratos IT (Inetum)
+src/data/data_generator.py - Generador de Física Estocástica de Contratos IT (Enterprise MSP Practice)
 
 Genera 50.000+ contratos B2B con exposición temporal, efectos aleatorios por cliente,
 distribución latente de Weibull y censura administrativa a la derecha.
@@ -25,7 +25,7 @@ def generate_contract_dataset(
     output_path: Optional[str] = "data/raw_contracts.parquet",
 ) -> pd.DataFrame:
     """
-    Genera el dataset calibrado de telemetría de 50.000+ contratos B2B para Inetum.
+    Genera el dataset calibrado de telemetría de 50.000+ contratos B2B para Enterprise MSP Practice.
     
     Args:
         n_records: Número total de contratos a simular.
@@ -71,7 +71,7 @@ def generate_contract_dataset(
     }
     service_re_arr = np.array([service_re_map[s] for s in service_lines])
 
-    # 2. ARR Modelado por Tier (Calibrado a la escala de Inetum: ~2.5B EUR/USD total)
+    # 2. ARR Modelado por Tier (Calibrado a la escala de Enterprise MSP Practice: ~2.5B EUR/USD total)
     arr_means = {
         "STRATEGIC": (180000, 35000),
         "ENTERPRISE": (80000, 15000),
@@ -99,7 +99,7 @@ def generate_contract_dataset(
     escalation_velocity = rng.negative_binomial(n=4, p=0.45, size=n_records) + (sla_breach_rate * 8.0)
     ticket_escalation_velocity = np.round(escalation_velocity, 1)
 
-    # Tech Stack Alignment Score (1.0 = stack nativo Inetum, 0.3 = legado complejo)
+    # Tech Stack Alignment Score (1.0 = stack nativo Enterprise MSP Practice, 0.3 = legado complejo)
     tech_stack_alignment = np.clip(rng.beta(7.5, 2.2, size=n_records) - (budget_burn_variance * 0.2), 0.25, 1.0)
     tech_stack_alignment_score = np.round(tech_stack_alignment, 3)
 
@@ -136,7 +136,7 @@ def generate_contract_dataset(
     latent_event_time = np.clip(latent_event_time, 1.0, 3650.0)
 
     # 5. Censura Administrativa a la Derecha (C)
-    # Simula la ventana de corte de observación del sistema Inetum (1 a 4 años)
+    # Simula la ventana de corte de observación del sistema Enterprise MSP Practice (1 a 4 años)
     censor_time = rng.uniform(365.0, 1460.0, size=n_records)
 
     # Tiempo observado y variable binaria delta de evento
@@ -171,7 +171,7 @@ def generate_contract_dataset(
     median_duration = float(df["duration_days"].median())
 
     print(f"================================================================================")
-    print(f" [Data Generator] Inetum Contract Portfolio: {n_records:,} records in {elapsed:.2f}s")
+    print(f" [Data Generator] Enterprise MSP Practice Contract Portfolio: {n_records:,} records in {elapsed:.2f}s")
     print(f"  - Censoring Rate:      {censoring_pct:.1f}% ({n_records - events_count:,} contracts active)")
     print(f"  - Observed Churn Events:{events_count:,} ({df['event_cancelled'].mean()*100:.1f}%)")
     print(f"  - Median Duration:     {median_duration:.1f} days")
@@ -187,7 +187,7 @@ def generate_contract_dataset(
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Generador estocástico de contratos para Inetum.")
+    parser = argparse.ArgumentParser(description="Generador estocástico de contratos para Enterprise MSP Practice.")
     parser.add_argument("--records", type=int, default=50000, help="Número de registros (default 50k)")
     parser.add_argument("--seed", type=int, default=20260919, help="Semilla aleatoria")
     parser.add_argument("--output", type=str, default="data/raw_contracts.parquet", help="Ruta de guardado Parquet")

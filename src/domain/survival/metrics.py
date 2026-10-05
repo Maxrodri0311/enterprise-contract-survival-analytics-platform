@@ -2,7 +2,7 @@
 src/domain/survival/metrics.py - Métricas de Negocio, ECRL y Prescripción Operativa
 
 Traduce las probabilidades y hazards estadísticos en indicadores financieros
-y acciones operativas directas para los directores de cuenta de Inetum:
+y acciones operativas directas para los directores de cuenta de Enterprise MSP Practice:
 1. Expected Contract Residual Life (ECRL / RMST) mediante integración numérica.
 2. Gross ARR at Risk ponderado por la probabilidad condicional de rescisión.
 3. Prescriptive Action Engine que mapea los drivers de riesgo a runbooks operativos.
@@ -96,7 +96,7 @@ def prescribe_action(
 ) -> PrescriptiveAction:
     """
     Evalúa los factores de riesgo del contrato y selecciona el runbook de remediación
-    específico más efectivo para Inetum.
+    específico más efectivo para Enterprise MSP Practice.
     """
     sla_breach = float(row.get("sla_breach_rate", 0.0))
     turnover = float(row.get("engineer_turnover_ratio", 0.0))
